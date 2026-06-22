@@ -177,3 +177,38 @@ class MediaAsset(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class ContactPageContent(models.Model):
+    page_title = models.CharField(max_length=160, default="Contact Us")
+    page_subtitle = models.TextField(blank=True)
+    contact_description = models.TextField(blank=True)
+
+    office_address_title = models.CharField(max_length=120, default="Office Address")
+    office_address = models.CharField(max_length=255, blank=True)
+    phone_number_1 = models.CharField(max_length=50, blank=True)
+    phone_number_2 = models.CharField(max_length=50, blank=True)
+    email_address_1 = models.EmailField(blank=True)
+    email_address_2 = models.EmailField(blank=True)
+
+    business_hours = models.TextField(blank=True)
+    google_maps_embed_url = models.URLField(blank=True)
+
+    contact_form_heading = models.CharField(max_length=160, default="Send A Message")
+    contact_form_description = models.TextField(blank=True)
+
+    cta_heading = models.CharField(max_length=160, blank=True)
+    cta_description = models.TextField(blank=True)
+
+    is_active = models.BooleanField(default=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        self.is_active = True
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def get_solo(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj

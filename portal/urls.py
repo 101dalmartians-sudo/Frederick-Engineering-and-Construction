@@ -17,6 +17,7 @@ urlpatterns = [
 
     path("dashboard/homepage/", views.homepage_content, name="homepage_content"),
     path("dashboard/about/", views.about_content, name="about_content"),
+    path("dashboard/contact-page/", views.contact_page_content, name="contact_page_content"),
 
     path("dashboard/services/", views.services_list, name="services_list"),
     path("dashboard/services/add/", views.service_create, name="service_add"),

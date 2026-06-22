@@ -56,6 +56,7 @@
                 <a class="nav-link {% if 'project' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'portal:projects_list' %}"><i class="bi bi-building me-2"></i>Projects</a>
                 <a class="nav-link {% if 'testimonial' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'portal:testimonials_list' %}"><i class="bi bi-chat-quote me-2"></i>Testimonials</a>
                 <a class="nav-link {% if 'career' in request.resolver_match.url_name or 'application' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'portal:careers_list' %}"><i class="bi bi-briefcase me-2"></i>Careers</a>
+                <a class="nav-link {% if request.resolver_match.url_name == 'contact_page_content' %}active{% endif %}" href="{% url 'portal:contact_page_content' %}"><i class="bi bi-geo-alt me-2"></i>Contact Page</a>
                 <a class="nav-link {% if 'quotes' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'portal:quotes_list' %}"><i class="bi bi-receipt me-2"></i>Quote Requests</a>
                 <a class="nav-link {% if 'contacts' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'portal:contacts_list' %}"><i class="bi bi-envelope me-2"></i>Contact Requests</a>
                 <a class="nav-link {% if request.resolver_match.url_name == 'media_library' %}active{% endif %}" href="{% url 'portal:media_library' %}"><i class="bi bi-images me-2"></i>Media Library</a>

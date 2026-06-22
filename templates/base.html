@@ -50,12 +50,6 @@
                         <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">Projects</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'careers:list' %}">Careers</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'contact:page' %}">Contact</a></li>
-                        {% if show_dashboard_links %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:dashboard' %}">Dashboard</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:logout' %}">Logout</a></li>
-                        {% else %}
-                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:admin_login' %}">Admin Login</a></li>
-                        {% endif %}
                     </ul>
                     <div class="d-flex gap-2 ms-lg-3">
                         <a href="{% url 'quotes:request' %}" class="btn btn-brand px-4">Get A Quote</a>

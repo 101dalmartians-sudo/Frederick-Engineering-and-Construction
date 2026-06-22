@@ -28,6 +28,7 @@ def global_content(request):
         "services:list": "portal:services_list",
         "projects:list": "portal:projects_list",
         "careers:list": "portal:careers_list",
+        "contact:page": "portal:contact_page_content",
         "quotes:request": "portal:quotes_list",
     }
 

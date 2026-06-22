@@ -10,7 +10,7 @@ from quotes.models import QuoteRequest
 from services.models import Service
 from testimonials.models import Testimonial
 
-from .models import AboutContent, AdminProfile, HomepageContent, MediaAsset, WebsiteSetting
+from .models import AboutContent, AdminProfile, ContactPageContent, HomepageContent, MediaAsset, WebsiteSetting
 
 User = get_user_model()
 
@@ -114,6 +114,19 @@ class AboutContentForm(forms.ModelForm):
             "why_choose_us": forms.Textarea(attrs={"rows": 4}),
             "managing_director_message": forms.Textarea(attrs={"rows": 4}),
             "team_section": forms.Textarea(attrs={"rows": 4}),
+        }
+
+
+class ContactPageContentForm(forms.ModelForm):
+    class Meta:
+        model = ContactPageContent
+        fields = "__all__"
+        widgets = {
+            "page_subtitle": forms.Textarea(attrs={"rows": 3}),
+            "contact_description": forms.Textarea(attrs={"rows": 3}),
+            "business_hours": forms.Textarea(attrs={"rows": 3}),
+            "contact_form_description": forms.Textarea(attrs={"rows": 3}),
+            "cta_description": forms.Textarea(attrs={"rows": 3}),
         }
 
 

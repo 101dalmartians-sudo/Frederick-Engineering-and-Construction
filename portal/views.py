@@ -23,6 +23,7 @@ from .forms import (
     AdminRegistrationForm,
     CareerOpportunityForm,
     ContactStatusForm,
+    ContactPageContentForm,
     HomepageContentForm,
     MediaAssetForm,
     ProjectForm,
@@ -31,7 +32,7 @@ from .forms import (
     TestimonialForm,
     WebsiteSettingForm,
 )
-from .models import AboutContent, AdminProfile, HomepageContent, LoginActivity, MediaAsset, WebsiteSetting
+from .models import AboutContent, AdminProfile, ContactPageContent, HomepageContent, LoginActivity, MediaAsset, WebsiteSetting
 
 User = get_user_model()
 
@@ -181,6 +182,18 @@ def about_content(request):
         return redirect("portal:about_content")
 
     return render(request, "portal/single_form.html", {"form": form, "title": "About Content"})
+
+
+@dashboard_access_required
+def contact_page_content(request):
+    content = ContactPageContent.get_solo()
+    form = ContactPageContentForm(request.POST or None, instance=content)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Contact page content updated successfully.")
+        return redirect("portal:contact_page_content")
+
+    return render(request, "portal/contact_page_form.html", {"form": form, "title": "Contact Page"})
 
 
 @dashboard_access_required

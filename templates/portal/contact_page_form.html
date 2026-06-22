@@ -1,0 +1,56 @@
+{% extends 'portal/base.html' %}
+{% block portal_content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0">{{ title }}</h5>
+        <a href="{% url 'portal:dashboard' %}" class="btn btn-sm btn-outline-secondary">Back</a>
+    </div>
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+
+            <h6 class="mt-2">Page Content</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">{{ form.page_title.label_tag }}{{ form.page_title }}</div>
+                <div class="col-md-6">{{ form.page_subtitle.label_tag }}{{ form.page_subtitle }}</div>
+                <div class="col-12">{{ form.contact_description.label_tag }}{{ form.contact_description }}</div>
+            </div>
+
+            <h6>Contact Details</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">{{ form.office_address_title.label_tag }}{{ form.office_address_title }}</div>
+                <div class="col-md-6">{{ form.office_address.label_tag }}{{ form.office_address }}</div>
+                <div class="col-md-6">{{ form.phone_number_1.label_tag }}{{ form.phone_number_1 }}</div>
+                <div class="col-md-6">{{ form.phone_number_2.label_tag }}{{ form.phone_number_2 }}</div>
+                <div class="col-md-6">{{ form.email_address_1.label_tag }}{{ form.email_address_1 }}</div>
+                <div class="col-md-6">{{ form.email_address_2.label_tag }}{{ form.email_address_2 }}</div>
+            </div>
+
+            <h6>Business Hours</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-12">{{ form.business_hours.label_tag }}{{ form.business_hours }}</div>
+            </div>
+
+            <h6>Google Map</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-12">{{ form.google_maps_embed_url.label_tag }}{{ form.google_maps_embed_url }}</div>
+            </div>
+
+            <h6>Contact Form Section</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">{{ form.contact_form_heading.label_tag }}{{ form.contact_form_heading }}</div>
+                <div class="col-md-6">{{ form.contact_form_description.label_tag }}{{ form.contact_form_description }}</div>
+            </div>
+
+            <h6>Call To Action</h6>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">{{ form.cta_heading.label_tag }}{{ form.cta_heading }}</div>
+                <div class="col-md-6">{{ form.cta_description.label_tag }}{{ form.cta_description }}</div>
+            </div>
+
+            {{ form.is_active.as_hidden }}
+            <button class="btn btn-brand" type="submit">Save Contact Page</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
