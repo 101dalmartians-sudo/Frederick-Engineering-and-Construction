@@ -1,0 +1,52 @@
+{% extends 'portal/base.html' %}
+{% block portal_content %}
+<div class="row g-3 mb-4">
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Total Projects</small><h3>{{ stats.total_projects }}</h3></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Active Services</small><h3>{{ stats.active_services }}</h3></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Testimonials</small><h3>{{ stats.testimonials }}</h3></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Career Vacancies</small><h3>{{ stats.career_vacancies }}</h3></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Contact Requests</small><h3>{{ stats.contact_requests }}</h3></div></div></div>
+    <div class="col-md-6 col-lg-4"><div class="card stat-card"><div class="card-body"><small>Quote Requests</small><h3>{{ stats.quote_requests }}</h3></div></div></div>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-7">
+        <div class="card">
+            <div class="card-header">Recent Activity Feed</div>
+            <div class="card-body p-0">
+                <table class="table mb-0">
+                    <thead><tr><th>User</th><th>Status</th><th>Time</th></tr></thead>
+                    <tbody>
+                        {% for item in recent_activity %}
+                        <tr>
+                            <td>{{ item.user.username }}</td>
+                            <td>{% if item.successful %}<span class="badge bg-success">Success{% else %}<span class="badge bg-danger">Failed{% endif %}</span></td>
+                            <td>{{ item.created_at }}</td>
+                        </tr>
+                        {% empty %}
+                        <tr><td colspan="3">No activity found.</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card mb-3">
+            <div class="card-header">Quick Actions</div>
+            <div class="card-body d-grid gap-2">
+                <a class="btn btn-brand" href="{% url 'portal:project_add' %}">Add Project</a>
+                <a class="btn btn-outline-danger" href="{% url 'portal:service_add' %}">Add Service</a>
+                <a class="btn btn-outline-danger" href="{% url 'portal:career_add' %}">Add Vacancy</a>
+                <a class="btn btn-outline-danger" href="{% url 'portal:media_library' %}">Upload Media</a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">System Notifications</div>
+            <div class="card-body">
+                {% for n in notifications %}<div class="alert alert-warning py-2">{{ n }}</div>{% empty %}<p class="mb-0">No notifications.</p>{% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

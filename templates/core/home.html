@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
 {% block content %}
-<section class="hero-section text-white" style="background-image: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.15) 100%), url('https://images.unsplash.com/photo-1616432043562-3671ea2e5242?auto=format&fit=crop&w=1920&q=80');">
+<section class="hero-section text-white" style="background-image: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.15) 100%), url('{% if home_content and home_content.hero_image %}{{ home_content.hero_image.url }}{% else %}https://images.unsplash.com/photo-1616432043562-3671ea2e5242?auto=format&fit=crop&w=1920&q=80{% endif %}');">
     <div class="container py-6">
         <div class="hero-content-box">
-            <h1 class="hero-title mb-0">Engineering Solutions.<br>Construction Excellence.<br><span class="text-brand-red">Fueling Progress.</span></h1>
-            <p class="lead mt-4 mb-4 hero-copy">Frederick Engineering and Construction delivers integrated engineering, construction, and fuel transport solutions that build infrastructure and power industries.</p>
+            <h1 class="hero-title mb-0">{{ home_content.hero_title|default:'Engineering Solutions. Construction Excellence. Fueling Progress.' }}</h1>
+            <p class="lead mt-4 mb-4 hero-copy">{{ home_content.hero_subtitle|default:'Frederick Engineering and Construction delivers integrated engineering, construction, and fuel transport solutions that build infrastructure and power industries.' }}</p>
             <div class="d-flex gap-3 flex-wrap">
-                <a href="{% url 'services:list' %}" class="btn btn-brand btn-lg">Our Services <i class="bi bi-arrow-right ms-1"></i></a>
-                <a href="{% url 'quotes:request' %}" class="btn btn-outline-light btn-lg hero-secondary">Get A Quote</a>
+                <a href="{{ home_content.primary_button_url|default:'/services/' }}" class="btn btn-brand btn-lg">{{ home_content.primary_button_text|default:'Our Services' }} <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="{{ home_content.secondary_button_url|default:'/quote/' }}" class="btn btn-outline-light btn-lg hero-secondary">{{ home_content.secondary_button_text|default:'Get A Quote' }}</a>
             </div>
         </div>
     </div>
@@ -54,7 +54,7 @@
             <div class="col-lg-5">
                 <p class="kicker">Who We Are</p>
                 <h2 class="section-title">Your Trusted Partner in Engineering, Construction and Fuel Transport</h2>
-                <p>We combine engineering expertise, construction excellence and reliable fuel logistics to deliver complete solutions from concept to completion and beyond.</p>
+                <p>{{ home_content.about_section_preview|default:'We combine engineering expertise, construction excellence and reliable fuel logistics to deliver complete solutions from concept to completion and beyond.' }}</p>
                 <a href="{% url 'core:about' %}" class="btn btn-brand mt-2">Read More About Us</a>
             </div>
             <div class="col-lg-7">
@@ -177,7 +177,8 @@
 
 <section class="cta-banner py-5 text-white text-center">
     <div class="container">
-        <h2 class="section-title text-white">Ready To Start Your Next Project?</h2>
+        <h2 class="section-title text-white">{{ home_content.cta_banner_heading|default:'Ready To Start Your Next Project?' }}</h2>
+        {% if home_content and home_content.cta_banner_text %}<p class="mb-0">{{ home_content.cta_banner_text }}</p>{% endif %}
         <a href="{% url 'quotes:request' %}" class="btn btn-brand btn-lg mt-3">Request a Quote</a>
     </div>
 </section>

@@ -2,8 +2,8 @@
 {% block content %}
 <section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.8)), url('https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1920&q=80');">
     <div class="container py-6">
-        <h1 class="hero-title">About Friedrich Engineering & Construction</h1>
-        <p class="lead">Delivering integrated engineering, construction, fuel transport and infrastructure solutions across Southern Africa.</p>
+        <h1 class="hero-title">About Frederick Engineering and Construction</h1>
+        <p class="lead">{{ about_content.company_overview|default:'Delivering integrated engineering, construction, fuel transport and infrastructure solutions across Southern Africa.' }}</p>
     </div>
 </section>
 
@@ -12,11 +12,11 @@
         <div class="row g-4">
             <div class="col-lg-8">
                 <h2 class="section-title">Company Overview</h2>
-                <p>Founded to bridge engineering precision with construction delivery and logistics agility, Friedrich Engineering & Construction has grown into a trusted multidisciplinary partner for complex projects.</p>
+                <p>{{ about_content.company_overview|default:'Founded to bridge engineering precision with construction delivery and logistics agility, Frederick Engineering and Construction has grown into a trusted multidisciplinary partner for complex projects.' }}</p>
             </div>
             <div class="col-lg-4">
-                <div class="value-box"><h3>Vision</h3><p>To be Southern Africa's most trusted infrastructure delivery partner.</p></div>
-                <div class="value-box mt-3"><h3>Mission</h3><p>Build durable infrastructure while safeguarding people, communities and the environment.</p></div>
+                <div class="value-box"><h3>Vision</h3><p>{{ about_content.vision|default:"To be Southern Africa's most trusted infrastructure delivery partner." }}</p></div>
+                <div class="value-box mt-3"><h3>Mission</h3><p>{{ about_content.mission|default:'Build durable infrastructure while safeguarding people, communities and the environment.' }}</p></div>
             </div>
         </div>
     </div>
@@ -26,11 +26,17 @@
     <div class="container">
         <h2 class="section-title mb-4">Core Values</h2>
         <div class="row g-3">
+            {% if about_content and about_content.core_values %}
+                {% for value in about_content.core_values.splitlines %}
+                {% if value %}<div class="col-md-4"><div class="pill">{{ value }}</div></div>{% endif %}
+                {% endfor %}
+            {% else %}
             <div class="col-md-4"><div class="pill">Integrity</div></div>
             <div class="col-md-4"><div class="pill">Safety</div></div>
             <div class="col-md-4"><div class="pill">Innovation</div></div>
             <div class="col-md-4"><div class="pill">Excellence</div></div>
             <div class="col-md-4"><div class="pill">Reliability</div></div>
+            {% endif %}
         </div>
     </div>
 </section>
@@ -38,7 +44,7 @@
 <section class="py-5">
     <div class="container">
         <h2 class="section-title">Why Choose Us</h2>
-        <p>Our clients choose us for integrated execution: engineering insight, field-ready construction teams, disciplined project controls, and dependable fuel logistics under one accountable partner.</p>
+        <p>{{ about_content.why_choose_us|default:'Our clients choose us for integrated execution: engineering insight, field-ready construction teams, disciplined project controls, and dependable fuel logistics under one accountable partner.' }}</p>
     </div>
 </section>
 

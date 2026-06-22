@@ -2,6 +2,20 @@ from django.db import models
 
 
 class QuoteRequest(models.Model):
+	STATUS_NEW = "new"
+	STATUS_IN_PROGRESS = "in-progress"
+	STATUS_QUOTED = "quoted"
+	STATUS_WON = "won"
+	STATUS_LOST = "lost"
+
+	STATUS_CHOICES = [
+		(STATUS_NEW, "New"),
+		(STATUS_IN_PROGRESS, "In Progress"),
+		(STATUS_QUOTED, "Quoted"),
+		(STATUS_WON, "Won"),
+		(STATUS_LOST, "Lost"),
+	]
+
 	SERVICE_CHOICES = [
 		("engineering", "Engineering Services"),
 		("construction", "Construction Services"),
@@ -26,7 +40,7 @@ class QuoteRequest(models.Model):
 	budget_range = models.CharField(max_length=30, choices=BUDGET_CHOICES)
 	location = models.CharField(max_length=140)
 	attachment = models.FileField(upload_to="quotes/attachments/", blank=True, null=True)
-	status = models.CharField(max_length=30, default="pending")
+	status = models.CharField(max_length=30, choices=STATUS_CHOICES, default=STATUS_NEW)
 	created_at = models.DateTimeField(auto_now_add=True)
 
 	class Meta:

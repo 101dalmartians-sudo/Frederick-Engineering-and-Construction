@@ -7,17 +7,25 @@ from testimonials.models import Testimonial
 
 from .models import ClientLogo, TeamMember, TimelineEvent
 
+try:
+	from portal.models import AboutContent, HomepageContent
+except Exception:  # pragma: no cover
+	AboutContent = None
+	HomepageContent = None
+
 
 def home(request):
-	featured_services = Service.objects.filter(is_featured=True)[:3]
-	services = Service.objects.all()[:5]
+	home_content = HomepageContent.get_solo() if HomepageContent else None
+	featured_services = Service.objects.filter(is_featured=True, status=Service.STATUS_ACTIVE)[:3]
+	services = Service.objects.filter(status=Service.STATUS_ACTIVE)[:5]
 	featured_projects = Project.objects.filter(is_featured=True)[:6]
-	testimonials = Testimonial.objects.filter(is_featured=True)[:6]
+	testimonials = Testimonial.objects.filter(is_featured=True, status=Testimonial.STATUS_ACTIVE)[:6]
 	clients = ClientLogo.objects.all()[:12]
 	return render(
 		request,
 		"core/home.html",
 		{
+			"home_content": home_content,
 			"featured_services": featured_services,
 			"services": services,
 			"featured_projects": featured_projects,
@@ -30,10 +38,12 @@ def home(request):
 
 
 def about(request):
+	about_content = AboutContent.get_solo() if AboutContent else None
 	return render(
 		request,
 		"core/about.html",
 		{
+			"about_content": about_content,
 			"team": TeamMember.objects.all(),
 			"timeline_events": TimelineEvent.objects.all(),
 			"page_title": "About Us",

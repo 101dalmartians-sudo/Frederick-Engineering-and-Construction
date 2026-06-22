@@ -49,6 +49,7 @@ INSTALLED_APPS = [
     'quotes',
     'contact',
     'testimonials',
+    'portal',
 ]
 
 MIDDLEWARE = [

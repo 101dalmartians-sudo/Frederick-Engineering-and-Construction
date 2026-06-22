@@ -7,7 +7,7 @@ from .models import CareerOpportunity
 
 
 def career_list(request):
-	openings = CareerOpportunity.objects.filter(is_active=True)
+	openings = CareerOpportunity.objects.filter(status=CareerOpportunity.STATUS_OPEN)
 	paginator = Paginator(openings, 10)
 	page_obj = paginator.get_page(request.GET.get("page"))
 	return render(
@@ -22,7 +22,7 @@ def career_list(request):
 
 
 def apply_job(request, pk):
-	opportunity = get_object_or_404(CareerOpportunity, pk=pk, is_active=True)
+	opportunity = get_object_or_404(CareerOpportunity, pk=pk, status=CareerOpportunity.STATUS_OPEN)
 	if request.method == "POST":
 		form = JobApplicationForm(request.POST, request.FILES)
 		if form.is_valid():

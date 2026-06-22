@@ -22,13 +22,13 @@
         <div class="top-strip py-2">
             <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex flex-wrap align-items-center gap-3 small">
-                    <span><i class="bi bi-telephone me-1"></i>082 123 4567</span>
-                    <span><i class="bi bi-envelope me-1"></i>info@friedricheng.com</span>
+                    <span><i class="bi bi-telephone me-1"></i>{{ website_settings.phone_numbers|default:'082 123 4567' }}</span>
+                    <span><i class="bi bi-envelope me-1"></i>{{ website_settings.email_addresses|default:'info@friedricheng.com' }}</span>
                 </div>
                 <div class="d-flex align-items-center gap-2 small">
                     <span>Follow us</span>
-                    <a href="#" aria-label="Facebook" class="top-social"><i class="bi bi-facebook"></i></a>
-                    <a href="#" aria-label="LinkedIn" class="top-social"><i class="bi bi-linkedin"></i></a>
+                    <a href="{{ website_settings.facebook_url|default:'#' }}" aria-label="Facebook" class="top-social"><i class="bi bi-facebook"></i></a>
+                    <a href="{{ website_settings.linkedin_url|default:'#' }}" aria-label="LinkedIn" class="top-social"><i class="bi bi-linkedin"></i></a>
                 </div>
             </div>
         </div>
@@ -50,8 +50,22 @@
                         <li class="nav-item"><a class="nav-link" href="{% url 'projects:list' %}">Projects</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'careers:list' %}">Careers</a></li>
                         <li class="nav-item"><a class="nav-link" href="{% url 'contact:page' %}">Contact</a></li>
+                        {% if show_dashboard_links %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:dashboard' %}">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:logout' %}">Logout</a></li>
+                        {% else %}
+                        <li class="nav-item"><a class="nav-link" href="{% url 'portal:admin_login' %}">Admin Login</a></li>
+                        {% endif %}
                     </ul>
-                    <a href="{% url 'quotes:request' %}" class="btn btn-brand ms-lg-3 px-4">Get A Quote</a>
+                    <div class="d-flex gap-2 ms-lg-3">
+                        <a href="{% url 'quotes:request' %}" class="btn btn-brand px-4">Get A Quote</a>
+                        {% if show_dashboard_links %}
+                        <a href="{% url 'portal:dashboard' %}" class="btn btn-outline-dark px-3">Dashboard</a>
+                        <a href="{% url 'portal:logout' %}" class="btn btn-outline-danger px-3">Logout</a>
+                        {% else %}
+                        <a href="{% url 'portal:admin_login' %}" class="btn btn-outline-dark px-3">Admin Login</a>
+                        {% endif %}
+                    </div>
                 </div>
             </div>
         </nav>
@@ -69,12 +83,18 @@
         {% block content %}{% endblock %}
     </main>
 
+    {% if show_dashboard_links and edit_shortcut_url_name %}
+    <a href="{% url edit_shortcut_url_name %}" class="btn btn-danger position-fixed bottom-0 end-0 m-4 shadow">
+        <i class="bi bi-pencil-square me-1"></i>Edit This Page
+    </a>
+    {% endif %}
+
     <footer class="site-footer py-5 mt-5">
         <div class="container">
             <div class="row g-4">
                 <div class="col-md-5">
-                    <h5 class="text-uppercase fw-bold">Frederick Engineering and Construction</h5>
-                    <p class="mb-0">Engineering Solutions. Construction Excellence. Fueling Progress.</p>
+                    <h5 class="text-uppercase fw-bold">{{ website_settings.company_name|default:'Frederick Engineering and Construction' }}</h5>
+                    <p class="mb-0">{{ website_settings.footer_text|default:'Engineering Solutions. Construction Excellence. Fueling Progress.' }}</p>
                 </div>
                 <div class="col-md-3">
                     <h6 class="text-uppercase">Services</h6>
@@ -87,9 +107,9 @@
                 </div>
                 <div class="col-md-4">
                     <h6 class="text-uppercase">Contact</h6>
-                    <p class="small mb-1">+27 10 000 0000</p>
-                    <p class="small mb-1">info@friedrich-eng.com</p>
-                    <p class="small mb-0">Johannesburg, South Africa</p>
+                    <p class="small mb-1">{{ website_settings.phone_numbers|default:'+27 10 000 0000' }}</p>
+                    <p class="small mb-1">{{ website_settings.email_addresses|default:'info@friedrich-eng.com' }}</p>
+                    <p class="small mb-0">{{ website_settings.physical_address|default:'Johannesburg, South Africa' }}</p>
                 </div>
             </div>
         </div>

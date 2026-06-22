@@ -1,0 +1,32 @@
+{% extends 'portal/base.html' %}
+{% block portal_content %}
+<div class="card">
+    <div class="card-header"><h5 class="mb-0">Contact Requests</h5></div>
+    <div class="card-body">
+        <form class="row g-2 mb-3"><div class="col-md-4"><input class="form-control" name="q" value="{{ query }}" placeholder="Search"></div><div class="col-auto"><button class="btn btn-outline-secondary">Search</button></div></form>
+        <div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Service</th><th>Status</th><th>Update</th></tr></thead><tbody>
+            {% for item in page_obj %}
+            <tr>
+                <td>{{ item.name }}</td>
+                <td>{{ item.email }}</td>
+                <td>{{ item.service_required }}</td>
+                <td>{{ item.get_status_display }}</td>
+                <td>
+                    <form method="post" class="d-flex gap-2 flex-wrap align-items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="record_id" value="{{ item.pk }}">
+                        <select class="form-select form-select-sm" name="status">
+                            {% for value, label in item.STATUS_CHOICES %}<option value="{{ value }}" {% if item.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+                        </select>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="is_archived" {% if item.is_archived %}checked{% endif %}><label class="form-check-label">Archived</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" name="is_resolved" {% if item.is_resolved %}checked{% endif %}><label class="form-check-label">Resolved</label></div>
+                        <button class="btn btn-sm btn-brand">Save</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}<tr><td colspan="5">No records found.</td></tr>{% endfor %}
+        </tbody></table></div>
+    </div>
+</div>
+{% include 'portal/partials/pagination.html' with page_obj=page_obj %}
+{% endblock %}

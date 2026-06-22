@@ -165,6 +165,115 @@
 				".vscode/tasks.json"
 			],
 			"isBackground": false
+		},
+		{
+			"label": "git-push-final",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-postpush-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "cms-makemigrations",
+			"type": "shell",
+			"command": "c:/Users/mkwes/Desktop/FREDERICK ENGINEERING AND CONSTRUCTION/.venv/Scripts/python.exe",
+			"args": [
+				"manage.py",
+				"makemigrations",
+				"portal",
+				"services",
+				"projects",
+				"testimonials",
+				"careers",
+				"quotes",
+				"contact"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "cms-migrate",
+			"type": "shell",
+			"command": "c:/Users/mkwes/Desktop/FREDERICK ENGINEERING AND CONSTRUCTION/.venv/Scripts/python.exe",
+			"args": [
+				"manage.py",
+				"migrate"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "portal-check",
+			"type": "shell",
+			"command": "c:/Users/mkwes/Desktop/FREDERICK ENGINEERING AND CONSTRUCTION/.venv/Scripts/python.exe",
+			"args": [
+				"manage.py",
+				"check"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "portal-deploy-check",
+			"type": "shell",
+			"command": "c:/Users/mkwes/Desktop/FREDERICK ENGINEERING AND CONSTRUCTION/.venv/Scripts/python.exe",
+			"args": [
+				"manage.py",
+				"check",
+				"--deploy"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "portal-final-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-prepush-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-branch-remote-check",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"remote",
+				"-v"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-add-all",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"add",
+				"-A"
+			],
+			"isBackground": false
 		}
 	]
 }

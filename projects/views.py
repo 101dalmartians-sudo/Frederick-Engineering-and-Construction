@@ -6,7 +6,7 @@ from .models import Project
 
 def project_list(request):
 	category = request.GET.get("category", "")
-	projects = Project.objects.all()
+	projects = Project.objects.exclude(project_status=Project.STATUS_PLANNED)
 	if category:
 		projects = projects.filter(category=category)
 	paginator = Paginator(projects, 9)

@@ -1,0 +1,33 @@
+{% extends 'portal/base.html' %}
+{% block portal_content %}
+<div class="card">
+    <div class="card-header"><h5 class="mb-0">Administrator Users</h5></div>
+    <div class="card-body">
+        <table class="table">
+            <thead><tr><th>User</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody>
+                {% for profile in profiles %}
+                <tr>
+                    <td>{{ profile.user.get_full_name|default:profile.user.username }}</td>
+                    <td>{{ profile.get_role_display }}</td>
+                    <td><span class="badge text-bg-secondary">{{ profile.get_status_display }}</span></td>
+                    <td class="d-flex gap-2 flex-wrap">
+                        {% if profile.role == 'operations' %}
+                        <form method="post">{% csrf_token %}<input type="hidden" name="record_id" value="{{ profile.pk }}"><input type="hidden" name="action" value="approve"><button class="btn btn-sm btn-outline-success">Approve</button></form>
+                        <form method="post">{% csrf_token %}<input type="hidden" name="record_id" value="{{ profile.pk }}"><input type="hidden" name="action" value="reject"><button class="btn btn-sm btn-outline-danger">Reject</button></form>
+                        <form method="post">{% csrf_token %}<input type="hidden" name="record_id" value="{{ profile.pk }}"><input type="hidden" name="action" value="suspend"><button class="btn btn-sm btn-outline-warning">Suspend</button></form>
+                        <form method="post">{% csrf_token %}<input type="hidden" name="record_id" value="{{ profile.pk }}"><input type="hidden" name="action" value="reset_password"><button class="btn btn-sm btn-outline-primary">Reset Credentials</button></form>
+                        <a class="btn btn-sm btn-outline-dark" href="{% url 'portal:reset_operations_password' profile.pk %}">Set Password</a>
+                        {% else %}
+                        <span class="text-muted">Founder Administrator controls this account.</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4">No administrator profiles.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
