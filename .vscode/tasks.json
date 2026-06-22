@@ -100,6 +100,71 @@
 				"Set-Location 'C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION'; git add -A; git commit -m \"Prepare Render deployment and update configuration\"; git push origin main"
 			],
 			"isBackground": false
+		},
+		{
+			"label": "git-commit",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"Prepare Render deployment and update configuration"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-push",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-postpush-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-postpush-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-final-commit-push",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Set-Location \"C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION\"; git add .vscode/tasks.json; git commit -m \"Update VS Code tasks\"; git push origin main"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-commit-tasksfile",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"commit",
+				"-m",
+				"Update VS Code tasks",
+				".vscode/tasks.json"
+			],
+			"isBackground": false
 		}
 	]
 }
