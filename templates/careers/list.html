@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url('https://images.unsplash.com/photo-1521790797524-b2497295b8a0?auto=format&fit=crop&w=1920&q=80');">
+    <div class="container py-6">
+        <h1 class="hero-title">Build Your Career With Us</h1>
+        <p class="lead">Join high-performance teams delivering transformative engineering and infrastructure projects.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3"><div class="safety-card"><h3 class="h6">Why Work With Us</h3><p>Purposeful projects and career growth pathways.</p></div></div>
+            <div class="col-md-3"><div class="safety-card"><h3 class="h6">Benefits</h3><p>Competitive packages, training and wellness support.</p></div></div>
+            <div class="col-md-3"><div class="safety-card"><h3 class="h6">Graduate Programs</h3><p>Structured mentorship and technical development tracks.</p></div></div>
+            <div class="col-md-3"><div class="safety-card"><h3 class="h6">Field Exposure</h3><p>Hands-on learning in live project environments.</p></div></div>
+        </div>
+
+        <h2 class="section-title mb-4">Current Openings</h2>
+        <div class="row g-4">
+            {% for opening in page_obj %}
+            <div class="col-lg-6">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h3 class="h5">{{ opening.title }}</h3>
+                        <p class="small text-muted">{{ opening.department }} | {{ opening.location }} | {{ opening.employment_type }}</p>
+                        <p>{{ opening.description|truncatechars:220 }}</p>
+                        <a href="{% url 'careers:apply' opening.pk %}" class="btn btn-brand btn-sm">Apply Now</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No active vacancies right now.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+from django.db import models
+
+
+class Project(models.Model):
+	ENGINEERING = "engineering"
+	CONSTRUCTION = "construction"
+	FUEL_TRANSPORT = "fuel-transport"
+	INFRASTRUCTURE = "infrastructure"
+
+	CATEGORY_CHOICES = [
+		(ENGINEERING, "Engineering"),
+		(CONSTRUCTION, "Construction"),
+		(FUEL_TRANSPORT, "Fuel Transport"),
+		(INFRASTRUCTURE, "Infrastructure"),
+	]
+
+	title = models.CharField(max_length=180)
+	slug = models.SlugField(unique=True)
+	category = models.CharField(max_length=40, choices=CATEGORY_CHOICES)
+	location = models.CharField(max_length=140)
+	client = models.CharField(max_length=160)
+	completion_date = models.DateField()
+	short_description = models.CharField(max_length=260)
+	scope_of_work = models.TextField()
+	outcomes = models.TextField()
+	challenges = models.TextField(blank=True)
+	cover_image = models.ImageField(upload_to="projects/covers/")
+	is_featured = models.BooleanField(default=False)
+	created_at = models.DateTimeField(auto_now_add=True)
+
+	class Meta:
+		ordering = ["-completion_date", "title"]
+
+	def __str__(self):
+		return self.title
+
+
+class ProjectImage(models.Model):
+	project = models.ForeignKey(Project, related_name="gallery", on_delete=models.CASCADE)
+	image = models.ImageField(upload_to="projects/gallery/")
+	caption = models.CharField(max_length=180, blank=True)
+	display_order = models.PositiveIntegerField(default=0)
+
+	class Meta:
+		ordering = ["display_order", "id"]
+
+	def __str__(self):
+		return f"{self.project.title} image"
+
+# Create your models here.

@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url('{% if service.hero_image %}{{ service.hero_image.url }}{% else %}https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1920&q=80{% endif %}');">
+    <div class="container py-6">
+        <h1 class="hero-title">{{ service.name }}</h1>
+        <p class="lead">{{ service.short_description }}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <h2 class="section-title">Service Overview</h2>
+                <p>{{ service.description }}</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-3">
+                    <h3 class="h5">Benefits</h3>
+                    <ul class="mb-0">
+                        {% for benefit in benefits %}
+                        <li>{{ benefit }}</li>
+                        {% empty %}
+                        <li>Reliable delivery and quality assurance</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <a href="{% url 'quotes:request' %}" class="btn btn-brand mt-3 w-100">Inquiry</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Related Projects</h2>
+        <div class="row g-4">
+            {% for project in related_projects %}
+            <div class="col-md-4">
+                <div class="card h-100">
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" loading="lazy" class="card-img-top">
+                    <div class="card-body">
+                        <h3 class="h6">{{ project.title }}</h3>
+                        <p class="small mb-1">{{ project.location }}</p>
+                        <a href="{% url 'projects:detail' project.slug %}" class="link-red">View details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <p>No related projects available yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

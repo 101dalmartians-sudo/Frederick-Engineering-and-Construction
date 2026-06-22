@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url('https://images.unsplash.com/photo-1577493340887-b7bfff550145?auto=format&fit=crop&w=1920&q=80');">
+    <div class="container py-6">
+        <h1 class="hero-title">Projects Portfolio</h1>
+        <p class="lead">Engineering, construction, fuel transport and infrastructure portfolio.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <a href="{% url 'projects:list' %}" class="btn {% if not selected_category %}btn-brand{% else %}btn-outline-dark{% endif %}">All</a>
+            {% for value, label in categories %}
+            <a href="?category={{ value }}" class="btn {% if selected_category == value %}btn-brand{% else %}btn-outline-dark{% endif %}">{{ label }}</a>
+            {% endfor %}
+        </div>
+
+        <div class="row g-4">
+            {% for project in page_obj %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card h-100 project-card">
+                    <img src="{{ project.cover_image.url }}" alt="{{ project.title }}" loading="lazy" class="card-img-top">
+                    <div class="card-body">
+                        <h2 class="h5">{{ project.title }}</h2>
+                        <p class="small text-muted">{{ project.location }} | {{ project.completion_date }}</p>
+                        <p>{{ project.short_description }}</p>
+                        <a href="{% url 'projects:detail' project.slug %}" class="btn btn-outline-dark btn-sm">View project</a>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <p>No projects found.</p>
+            {% endfor %}
+        </div>
+
+        <nav class="mt-4">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">Previous</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if selected_category %}&category={{ selected_category }}{% endif %}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</section>
+{% endblock %}

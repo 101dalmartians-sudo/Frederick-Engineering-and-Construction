@@ -1,0 +1,324 @@
+:root {
+    --brand-red: #D71920;
+    --brand-black: #111111;
+    --brand-white: #FFFFFF;
+    --brand-light: #F5F5F5;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--brand-black);
+    background: #fff;
+}
+
+.text-brand-red { color: var(--brand-red); }
+
+.header-shell {
+    background: #fff;
+    border-bottom: 1px solid #d9d9d9;
+}
+
+.top-strip {
+    background: #090d12;
+    color: #ffffff;
+}
+
+.top-social {
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.75rem;
+}
+
+.top-social:hover {
+    color: #fff;
+    border-color: var(--brand-red);
+    background: var(--brand-red);
+}
+
+.main-nav {
+    background: #ffffff;
+}
+
+h1, h2, h3, h4, h5, h6, .section-title, .hero-title {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+}
+
+.brand-mark {
+    font-family: "Oswald", sans-serif;
+    line-height: 1;
+    margin-right: 2rem;
+}
+
+.brand-main {
+    color: #111;
+    font-size: 2rem;
+    letter-spacing: .04em;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+}
+
+.brand-f {
+    color: var(--brand-red);
+    font-style: italic;
+    transform: skewX(-14deg);
+    font-size: 2.2rem;
+}
+
+.brand-sub {
+    color: var(--brand-red);
+    font-size: .58rem;
+    letter-spacing: .14em;
+    font-weight: 600;
+    margin-left: .1rem;
+}
+
+.navbar .nav-link {
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    font-size: .95rem;
+    color: #222;
+    letter-spacing: .03em;
+    padding: .5rem .8rem;
+    border-bottom: 2px solid transparent;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus {
+    color: var(--brand-red);
+    border-bottom-color: var(--brand-red);
+}
+
+.hero-section,
+.inner-hero {
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-section {
+    min-height: 74vh;
+    display: flex;
+    align-items: center;
+}
+.inner-hero { min-height: 48vh; display: flex; align-items: center; }
+.py-6 { padding-top: 6rem; padding-bottom: 6rem; }
+.hero-title { font-size: clamp(2rem, 5vw, 4.15rem); line-height: 1.02; }
+
+.hero-content-box {
+    max-width: 680px;
+}
+
+.hero-copy {
+    max-width: 510px;
+    font-size: 1.2rem;
+}
+
+.hero-secondary {
+    border-width: 2px;
+    background: rgba(17, 17, 17, 0.25);
+}
+
+.btn-brand {
+    background: var(--brand-red);
+    border: 1px solid var(--brand-red);
+    color: #fff;
+    font-weight: 700;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    background: #b90f16;
+    border-color: #b90f16;
+    color: #fff;
+}
+
+.trust-bar { background: #151515; color: #fff; }
+.trust-item {
+    border-left: 1px solid rgba(255,255,255,.15);
+    padding: .2rem 1rem;
+    min-height: 95px;
+}
+
+.trust-item h3 {
+    font-size: 1.35rem;
+    margin: 0;
+}
+
+.trust-item p {
+    margin: .25rem 0 0;
+    color: rgba(255,255,255,.75);
+    font-size: .9rem;
+}
+
+.trust-icon {
+    font-size: 1.6rem;
+    color: var(--brand-red);
+    display: inline-block;
+    margin-bottom: .35rem;
+}
+
+.highlight-card {
+    min-height: 300px;
+    color: #fff;
+    border-radius: 0;
+    display: flex;
+    align-items: end;
+    padding: 1.25rem;
+    background-size: cover;
+    background-position: center;
+    text-decoration: none;
+}
+
+.highlight-card h3 {
+    margin: 0;
+}
+
+.ref-style {
+    border: 1px solid #ccc;
+}
+
+.kicker {
+    color: var(--brand-red);
+    font-family: "Oswald", sans-serif;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: .08em;
+    margin-bottom: .4rem;
+}
+
+.about-preview-split .section-title {
+    font-size: clamp(1.9rem, 3vw, 3rem);
+}
+
+.services-strip {
+    background: #0f1114 !important;
+}
+
+.service-mini-card {
+    height: 100%;
+    border: 1px solid #2a2e33;
+    background: #14181d;
+    color: #fff;
+    padding: 1rem;
+    text-align: center;
+}
+
+.service-mini-icon {
+    color: var(--brand-red);
+    font-size: 1.8rem;
+    display: inline-block;
+    margin-bottom: .5rem;
+}
+
+.service-mini-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: .4rem;
+}
+
+.service-mini-card p {
+    font-size: .88rem;
+    color: rgba(255,255,255,.85);
+    margin: 0;
+}
+
+@media (min-width: 992px) {
+    .col-lg-2-4 {
+        flex: 0 0 20%;
+        max-width: 20%;
+    }
+}
+
+.service-card,
+.project-card,
+.testimonial-card,
+.safety-card,
+.stat-box,
+.value-box {
+    border: 1px solid #ddd;
+    border-radius: .6rem;
+}
+
+.service-card:hover,
+.project-card:hover {
+    transform: translateY(-4px);
+    transition: transform .2s ease;
+}
+
+.link-red { color: var(--brand-red); text-decoration: none; font-weight: 700; }
+.link-red:hover { text-decoration: underline; }
+
+.logo-placeholder {
+    border: 1px dashed #bbb;
+    border-radius: .5rem;
+    padding: 1rem;
+    text-align: center;
+    background: #fafafa;
+}
+
+.client-logo {
+    max-height: 80px;
+    object-fit: contain;
+}
+
+.cta-banner {
+    background: linear-gradient(120deg, #111 40%, #3e0d0f 75%, #D71920 100%);
+}
+
+.testimonial-card {
+    background: #fff;
+    padding: 2rem;
+}
+
+.pill {
+    border: 1px solid #ddd;
+    border-left: 4px solid var(--brand-red);
+    padding: .9rem 1rem;
+    background: #fff;
+}
+
+.timeline {
+    position: relative;
+    border-left: 3px solid var(--brand-red);
+    margin-left: 1rem;
+    padding-left: 1.5rem;
+}
+
+.timeline-item { margin-bottom: 1.5rem; }
+.timeline-year { font-weight: 800; color: var(--brand-red); }
+
+.safety-card { padding: 1.3rem; height: 100%; background: #fff; }
+.stat-box { background: #fff; padding: 1.3rem; }
+.stat-box h3 { color: var(--brand-red); font-size: 2rem; margin-bottom: .2rem; }
+
+.site-footer {
+    background: #0e0e0e;
+    color: #e8e8e8;
+}
+
+form input,
+form select,
+form textarea {
+    border: 1px solid #cfd3d7;
+    border-radius: .35rem;
+    width: 100%;
+    padding: .625rem .75rem;
+}
+
+@media (max-width: 768px) {
+    .hero-section { min-height: 70vh; }
+    .py-6 { padding-top: 4rem; padding-bottom: 4rem; }
+    .brand-main { font-size: 1.5rem; }
+    .brand-sub { letter-spacing: .08em; }
+    .trust-item { border-left: none; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .service-mini-card { min-height: 160px; }
+}

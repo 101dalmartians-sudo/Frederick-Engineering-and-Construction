@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.85)), url('https://images.unsplash.com/photo-1590650516494-0c8c9d11f6df?auto=format&fit=crop&w=1920&q=80');">
+    <div class="container py-6">
+        <h1 class="hero-title">Our Services</h1>
+        <p class="lead">Integrated capabilities across engineering, construction and fuel transport.</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <form class="row g-3 mb-4" method="get">
+            <div class="col-md-8"><input type="text" class="form-control" name="q" value="{{ query }}" placeholder="Search services"></div>
+            <div class="col-md-4"><button class="btn btn-brand w-100" type="submit">Search</button></div>
+        </form>
+        <div class="row g-4">
+            {% for service in page_obj %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card service-card h-100">
+                    {% if service.hero_image %}<img src="{{ service.hero_image.url }}" class="card-img-top" alt="{{ service.name }}" loading="lazy">{% endif %}
+                    <div class="card-body">
+                        <h2 class="h5">{{ service.name }}</h2>
+                        <p>{{ service.short_description }}</p>
+                        <a href="{% url 'services:detail' service.slug %}" class="btn btn-sm btn-outline-dark">Learn More</a>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <p>No services found.</p>
+            {% endfor %}
+        </div>
+
+        <nav class="mt-4">
+            <ul class="pagination">
+                {% if page_obj.has_previous %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query }}{% endif %}">Previous</a></li>
+                {% endif %}
+                <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                {% if page_obj.has_next %}
+                <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query }}{% endif %}">Next</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="inner-hero text-white" style="background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.85)), url('{{ project.cover_image.url }}');">
+    <div class="container py-6">
+        <h1 class="hero-title">{{ project.title }}</h1>
+        <p class="lead">{{ project.location }} | {{ project.client }} | Completed {{ project.completion_date }}</p>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <h2 class="section-title">Scope of Work</h2>
+                <p>{{ project.scope_of_work }}</p>
+                <h3 class="h4 mt-4">Outcomes</h3>
+                <p>{{ project.outcomes }}</p>
+                <h3 class="h4 mt-4">Challenges</h3>
+                <p>{{ project.challenges|default:'Challenges were mitigated through robust planning and collaboration.' }}</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="card p-3">
+                    <h4 class="h6">Client</h4>
+                    <p>{{ project.client }}</p>
+                    <h4 class="h6">Location</h4>
+                    <p>{{ project.location }}</p>
+                    <h4 class="h6">Completion Date</h4>
+                    <p>{{ project.completion_date }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Gallery</h2>
+        <div class="row g-3">
+            {% for item in project.gallery.all %}
+            <div class="col-md-4"><img src="{{ item.image.url }}" alt="{{ item.caption|default:project.title }}" class="img-fluid rounded" loading="lazy"></div>
+            {% empty %}
+            <div class="col-12"><p>Add gallery images from admin.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

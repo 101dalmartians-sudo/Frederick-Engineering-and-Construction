@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero-section text-white" style="background-image: linear-gradient(90deg, rgba(10,10,10,.88) 0%, rgba(10,10,10,.62) 38%, rgba(10,10,10,.15) 100%), url('https://images.unsplash.com/photo-1616432043562-3671ea2e5242?auto=format&fit=crop&w=1920&q=80');">
+    <div class="container py-6">
+        <div class="hero-content-box">
+            <h1 class="hero-title mb-0">Engineering Solutions.<br>Construction Excellence.<br><span class="text-brand-red">Fueling Progress.</span></h1>
+            <p class="lead mt-4 mb-4 hero-copy">Friedrich Engineering and Construction delivers integrated engineering, construction, and fuel transport solutions that build infrastructure and power industries.</p>
+            <div class="d-flex gap-3 flex-wrap">
+                <a href="{% url 'services:list' %}" class="btn btn-brand btn-lg">Our Services <i class="bi bi-arrow-right ms-1"></i></a>
+                <a href="{% url 'quotes:request' %}" class="btn btn-outline-light btn-lg hero-secondary">Get A Quote</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="trust-bar py-4">
+    <div class="container">
+        <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-item text-start">
+                    <i class="bi bi-shield-check trust-icon"></i>
+                    <h3>Safety First</h3>
+                    <p>Committed to the highest safety standards.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-item text-start">
+                    <i class="bi bi-clock-history trust-icon"></i>
+                    <h3>On Time Delivery</h3>
+                    <p>Reliable service you can count on.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-item text-start">
+                    <i class="bi bi-geo-alt trust-icon"></i>
+                    <h3>Nationwide Coverage</h3>
+                    <p>Delivering solutions across the region.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="trust-item text-start">
+                    <i class="bi bi-people trust-icon"></i>
+                    <h3>Experienced Team</h3>
+                    <p>Professionals dedicated to quality service.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 about-preview-split bg-white">
+    <div class="container">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <p class="kicker">Who We Are</p>
+                <h2 class="section-title">Your Trusted Partner in Engineering, Construction and Fuel Transport</h2>
+                <p>We combine engineering expertise, construction excellence and reliable fuel logistics to deliver complete solutions from concept to completion and beyond.</p>
+                <a href="{% url 'core:about' %}" class="btn btn-brand mt-2">Read More About Us</a>
+            </div>
+            <div class="col-lg-7">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <a class="highlight-card ref-style" href="{% url 'services:list' %}" style="background-image: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.72)), url('https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=700&q=80');"><h3>Engineering</h3></a>
+                    </div>
+                    <div class="col-md-4">
+                        <a class="highlight-card ref-style" href="{% url 'services:list' %}" style="background-image: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.72)), url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=700&q=80');"><h3>Construction</h3></a>
+                    </div>
+                    <div class="col-md-4">
+                        <a class="highlight-card ref-style" href="{% url 'services:list' %}" style="background-image: linear-gradient(rgba(0,0,0,.18), rgba(0,0,0,.72)), url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=700&q=80');"><h3>Fuel Transport</h3></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-dark services-strip">
+    <div class="container">
+        <h2 class="section-title mb-4 text-center text-white">Our <span class="text-brand-red">Services</span></h2>
+        <div class="row g-3">
+            <div class="col-6 col-lg-2-4"><div class="service-mini-card"><i class="bi bi-truck service-mini-icon"></i><h3>Fuel Transport</h3><p>Diesel, Petrol and Bulk Deliveries.</p></div></div>
+            <div class="col-6 col-lg-2-4"><div class="service-mini-card"><i class="bi bi-clipboard-data service-mini-icon"></i><h3>Engineering Services</h3><p>Design, planning and feasibility studies.</p></div></div>
+            <div class="col-6 col-lg-2-4"><div class="service-mini-card"><i class="bi bi-building service-mini-icon"></i><h3>Construction Services</h3><p>Civil works and plant construction.</p></div></div>
+            <div class="col-6 col-lg-2-4"><div class="service-mini-card"><i class="bi bi-diagram-3 service-mini-icon"></i><h3>Project Management</h3><p>End-to-end project execution support.</p></div></div>
+            <div class="col-12 col-lg-2-4"><div class="service-mini-card"><i class="bi bi-calendar4-week service-mini-icon"></i><h3>Contract Deliveries</h3><p>Scheduled delivery and fleet solutions.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Services Overview</h2>
+        <div class="row g-4">
+            {% for service in services %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card service-card h-100">
+                    <div class="card-body">
+                        <h3 class="h5">{{ service.name }}</h3>
+                        <p>{{ service.short_description }}</p>
+                        <a class="link-red" href="{% url 'services:detail' service.slug %}">View details</a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-md-6 col-lg-4"><div class="card service-card h-100"><div class="card-body"><h3 class="h5">Fuel Transport</h3><p>Diesel, petrol and bitumen deliveries across the region.</p></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="card service-card h-100"><div class="card-body"><h3 class="h5">Engineering Services</h3><p>Design, feasibility studies and infrastructure planning.</p></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="card service-card h-100"><div class="card-body"><h3 class="h5">Construction Services</h3><p>Commercial buildings, industrial facilities and civil works.</p></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="card service-card h-100"><div class="card-body"><h3 class="h5">Project Management</h3><p>Planning, scheduling and site supervision.</p></div></div></div>
+            <div class="col-md-6 col-lg-4"><div class="card service-card h-100"><div class="card-body"><h3 class="h5">Contract Deliveries</h3><p>Fleet management and scheduled fuel deliveries.</p></div></div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">Featured Projects</h2>
+        <div class="row g-4">
+            {% for project in featured_projects %}
+            <div class="col-md-6 col-lg-4">
+                <article class="card project-card h-100">
+                    <img src="{{ project.cover_image.url }}" class="card-img-top" alt="{{ project.title }}" loading="lazy">
+                    <div class="card-body">
+                        <h3 class="h5">{{ project.title }}</h3>
+                        <p class="small text-muted mb-1">{{ project.location }} | {{ project.client }}</p>
+                        <p>{{ project.short_description }}</p>
+                        <a href="{% url 'projects:detail' project.slug %}" class="link-red">View Project</a>
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12"><p class="mb-0">Add projects in admin to display your latest portfolio.</p></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-4">Testimonials</h2>
+        <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                {% for item in testimonials %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                    <div class="testimonial-card">
+                        <p class="lead">"{{ item.quote }}"</p>
+                        <p class="mb-0"><strong>{{ item.client_name }}</strong> - {{ item.company }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="carousel-item active"><div class="testimonial-card"><p class="lead">"Reliable execution and excellent communication from planning to handover."</p><p class="mb-0"><strong>Operations Director</strong> - Industrial Client</p></div></div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+            <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+        </div>
+    </div>
+</section>
+
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title mb-4">Clients & Partners</h2>
+        <div class="row row-cols-2 row-cols-md-4 g-4 align-items-center">
+            {% for client in clients %}
+            <div class="col text-center">
+                <img src="{{ client.logo.url }}" alt="{{ client.name }}" class="img-fluid client-logo" loading="lazy">
+            </div>
+            {% empty %}
+            <div class="col"><div class="logo-placeholder">Client 1</div></div>
+            <div class="col"><div class="logo-placeholder">Client 2</div></div>
+            <div class="col"><div class="logo-placeholder">Client 3</div></div>
+            <div class="col"><div class="logo-placeholder">Client 4</div></div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="cta-banner py-5 text-white text-center">
+    <div class="container">
+        <h2 class="section-title text-white">Ready To Start Your Next Project?</h2>
+        <a href="{% url 'quotes:request' %}" class="btn btn-brand btn-lg mt-3">Request a Quote</a>
+    </div>
+</section>
+{% endblock %}
