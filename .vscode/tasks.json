@@ -1,0 +1,105 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "check-git-auth",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$env:Path += ';C:\\Program Files\\GitHub CLI'; gh auth status; Set-Location 'C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION'; git log --oneline -n 1; git status --short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "check-auth-and-git",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$env:Path += ';C:\\Program Files\\GitHub CLI'; gh auth status; Set-Location 'C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION'; git log --oneline -n 1; git status --short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "publish-github-repo",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION\\publish_github.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "push-to-github",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION\\push_to_github.ps1"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-build-mode",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"ls-files",
+				"--stage",
+				"build.sh"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-git-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "final-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-prepush-status",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"status",
+				"--short"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "git-commit-and-push",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"Set-Location 'C:\\Users\\mkwes\\Desktop\\FREDERICK ENGINEERING AND CONSTRUCTION'; git add -A; git commit -m \"Prepare Render deployment and update configuration\"; git push origin main"
+			],
+			"isBackground": false
+		}
+	]
+}

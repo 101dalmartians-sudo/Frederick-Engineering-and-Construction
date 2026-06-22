@@ -16,7 +16,7 @@ def career_list(request):
 		{
 			"page_obj": page_obj,
 			"page_title": "Careers",
-			"meta_description": "Explore career opportunities at Friedrich Engineering & Construction.",
+			"meta_description": "Explore career opportunities at Frederick Engineering and Construction.",
 		},
 	)
 

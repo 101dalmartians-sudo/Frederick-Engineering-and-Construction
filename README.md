@@ -1,4 +1,4 @@
-# Friedrich Engineering & Construction Corporate Website
+# Frederick Engineering and Construction Corporate Website
 
 Modern, responsive corporate website built with Django, Bootstrap 5, HTML5, CSS3, JavaScript, and PostgreSQL-compatible configuration.
 
@@ -68,15 +68,17 @@ python manage.py runserver
 
 ## PostgreSQL Setup
 
-Set the following variables in `.env`:
+Set the following variable in `.env`:
 
-- POSTGRES_DB
-- POSTGRES_USER
-- POSTGRES_PASSWORD
-- POSTGRES_HOST
-- POSTGRES_PORT
+- DATABASE_URL
 
-If `POSTGRES_DB` is not set, SQLite is used by default for local development.
+Example:
+
+```bash
+DATABASE_URL=postgres://USER:PASSWORD@HOST:PORT/DBNAME
+```
+
+If `DATABASE_URL` is not set, SQLite is used by default for local development.
 
 ## Admin Dashboard
 

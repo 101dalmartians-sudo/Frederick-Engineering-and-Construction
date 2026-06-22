@@ -23,7 +23,7 @@ def home(request):
 			"featured_projects": featured_projects,
 			"testimonials": testimonials,
 			"clients": clients,
-			"page_title": "Friedrich Engineering & Construction",
+			"page_title": "Frederick Engineering and Construction",
 			"meta_description": "Engineering, construction and fuel transport solutions across Southern Africa.",
 		},
 	)
@@ -37,7 +37,7 @@ def about(request):
 			"team": TeamMember.objects.all(),
 			"timeline_events": TimelineEvent.objects.all(),
 			"page_title": "About Us",
-			"meta_description": "Learn about Friedrich Engineering & Construction history, values, and leadership.",
+			"meta_description": "Learn about Frederick Engineering and Construction history, values, and leadership.",
 		},
 	)
 

@@ -19,6 +19,6 @@ def contact_page(request):
 		{
 			"form": form,
 			"page_title": "Contact",
-			"meta_description": "Contact Friedrich Engineering & Construction for engineering and fuel transport solutions.",
+			"meta_description": "Contact Frederick Engineering and Construction for engineering and fuel transport solutions.",
 		},
 	)

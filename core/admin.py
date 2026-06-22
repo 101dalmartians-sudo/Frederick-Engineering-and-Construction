@@ -2,8 +2,8 @@ from django.contrib import admin
 
 from .models import ClientLogo, ContentBlock, TeamMember, TimelineEvent
 
-admin.site.site_header = "Friedrich Engineering Admin"
-admin.site.site_title = "Friedrich Admin"
+admin.site.site_header = "Frederick Engineering and Construction Admin"
+admin.site.site_title = "Frederick Admin"
 admin.site.index_title = "Corporate Website Management"
 
 

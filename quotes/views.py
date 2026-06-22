@@ -19,6 +19,6 @@ def request_quote(request):
 		{
 			"form": form,
 			"page_title": "Get A Quote",
-			"meta_description": "Request a project quote from Friedrich Engineering & Construction.",
+			"meta_description": "Request a project quote from Frederick Engineering and Construction.",
 		},
 	)
