@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 
 import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -14,7 +15,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 DEBUG = os.getenv("DEBUG", os.getenv("DJANGO_DEBUG", "False")).lower() == "true"
 
-SECRET_KEY = "frederick"
+SECRET_KEY = os.getenv("SECRET_KEY", "django-insecure-dev-only-frederick")
 
 ALLOWED_HOSTS = [
     host.strip()
@@ -96,6 +97,9 @@ if database_url:
             ssl_require=True,
         )
     }
+elif os.environ.get("RENDER"):
+    # Fail fast instead of silently falling back to ephemeral SQLite on Render.
+    raise ImproperlyConfigured("DATABASE_URL must be set when running on Render.")
 else:
     DATABASES = {
         'default': {
@@ -145,7 +149,11 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 MEDIA_URL = '/media/'
-MEDIA_ROOT = BASE_DIR / 'media'
+if os.environ.get("RENDER"):
+    # Render Persistent Disk is mounted at /data; keep it separate from STATIC_ROOT.
+    MEDIA_ROOT = Path("/data/media")
+else:
+    MEDIA_ROOT = BASE_DIR / 'media'
 
 CACHES = {
     'default': {
